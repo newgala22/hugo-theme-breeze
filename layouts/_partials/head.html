@@ -3,7 +3,8 @@
 <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
 <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ printf "%s | %s" .Title site.Title }}{{ end }}</title>
 
-<link rel="icon" href="{{ "img/avatar.png" | relURL }}" type="image/png">
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml" sizes="any">
+<link rel="icon" href="{{ "img/avatar.png" | relURL }}" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="{{ "img/avatar.png" | relURL }}">
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>

@@ -1,0 +1,10 @@
+{{- $path := "static/img/avatar.png" -}}
+{{- if fileExists $path -}}
+{{- $b64 := readFile $path | base64Encode -}}
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <clipPath id="c"><circle cx="64" cy="64" r="64"/></clipPath>
+  </defs>
+  <image href="data:image/png;base64,{{ $b64 }}" x="0" y="0" width="128" height="128" preserveAspectRatio="xMidYMid slice" clip-path="url(#c)"/>
+</svg>
+{{- end -}}
