@@ -710,11 +710,57 @@
     );
   }
 
+  /* ── Auto-hide header on scroll ── */
+  function initAutoHideHeader() {
+    const header = document.querySelector('.site-header');
+    if (!header || prefersReducedMotion) return;
+
+    const HIDE_THRESHOLD = 120;
+    const DELTA = 6;
+    let lastY = window.scrollY;
+    let ticking = false;
+
+    function onScroll() {
+      ticking = false;
+      const y = window.scrollY;
+
+      if (y <= 0) {
+        header.classList.remove('is-hidden');
+        lastY = y;
+        return;
+      }
+
+      const toggle = document.querySelector('.header-mobile__toggle');
+      if (toggle && toggle.getAttribute('aria-expanded') === 'true') {
+        lastY = y;
+        return;
+      }
+
+      const diff = y - lastY;
+      if (diff > DELTA && y > HIDE_THRESHOLD) {
+        header.classList.add('is-hidden');
+      } else if (diff < -DELTA) {
+        header.classList.remove('is-hidden');
+      }
+      lastY = y;
+    }
+
+    function requestTick() {
+      if (!ticking) {
+        window.requestAnimationFrame(onScroll);
+        ticking = true;
+      }
+    }
+
+    window.addEventListener('scroll', requestTick, { passive: true });
+  }
+
   function boot() {
     initThemeToggle();
     initMobileNav();
     initSiteUptime();
     initHomeScrollPerf();
+    initAutoHideHeader();
 
     whenSiteReady(() => {
       initMotion();
