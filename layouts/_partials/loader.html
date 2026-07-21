@@ -8,7 +8,7 @@
 {{- if and $avatar (not (or (hasPrefix $avatar "http://") (hasPrefix $avatar "https://") (hasPrefix $avatar "data:"))) -}}
   {{- $avatarURL = $avatar | relURL -}}
 {{- end -}}
-{{- $loaderText := $profile.name | default site.Title -}}
+{{- $loaderText := $loader.text | default site.Title -}}
 <script>
 (function () {
   try {
