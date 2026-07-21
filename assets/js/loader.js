@@ -36,7 +36,6 @@
   var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var finishScheduled = false;
   var pageStartedAt = performance.now();
-  var orbitRafId = 0;
 
   function isInternalNavLink(link) {
     if (!link || link.tagName !== 'A') return false;
@@ -150,54 +149,7 @@
     );
   }
 
-  function stopOrbit() {
-    if (orbitRafId) {
-      cancelAnimationFrame(orbitRafId);
-      orbitRafId = 0;
-    }
-  }
-
-  function startOrbit() {
-    if (!loader || prefersReducedMotion) return;
-
-    var planets = loader.querySelectorAll('.site-loader__planet[data-orbit-rx]');
-    if (!planets.length) return;
-
-    var orbitStart = performance.now();
-
-    function tick(now) {
-      if (!loader || loader.dataset.done === '1') {
-        stopOrbit();
-        return;
-      }
-
-      planets.forEach(function (group) {
-        var cx = Number(group.dataset.orbitCx) || 140;
-        var cy = Number(group.dataset.orbitCy) || 140;
-        var rx = Number(group.dataset.orbitRx) || 108;
-        var ry = Number(group.dataset.orbitRy) || 68;
-        var duration = Number(group.dataset.orbitDuration) || 2400;
-        var phase = Number(group.dataset.orbitPhase) || 0;
-        var halo = group.querySelector('.site-loader__planet-halo');
-        var core = group.querySelector('.site-loader__planet-core');
-        if (!halo || !core) return;
-
-        var angle = phase + ((now - orbitStart) % duration) / duration * Math.PI * 2;
-        var x = cx + rx * Math.cos(angle);
-        var y = cy + ry * Math.sin(angle);
-
-        group.setAttribute('transform', 'translate(' + x + ' ' + y + ')');
-      });
-
-      orbitRafId = requestAnimationFrame(tick);
-    }
-
-    stopOrbit();
-    orbitRafId = requestAnimationFrame(tick);
-  }
-
   function finishLoader() {
-    stopOrbit();
 
     if (!loader) {
       markSiteReady();
@@ -235,8 +187,6 @@
   }
 
   function skipLoader() {
-    stopOrbit();
-
     if (loader) {
       loader.dataset.done = '1';
       if (loader.parentNode) loader.parentNode.removeChild(loader);
@@ -258,13 +208,6 @@
     }
 
     document.body.classList.add('is-site-loading');
-
-    if (prefersReducedMotion) {
-      finishLoader();
-      return;
-    }
-
-    startOrbit();
 
     var maxDuration = Number(loader.dataset.maxDuration) || 6000;
 

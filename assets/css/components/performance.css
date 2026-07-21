@@ -62,21 +62,12 @@ html:not(.is-site-ready) body.is-home .site-footer {
 }
 
 /* Loader: promote only while active */
-html.is-site-loading .site-loader__orbit-tilt {
+html.is-site-loading .site-loader__ring {
   will-change: transform;
 }
 
-html.is-site-loading .site-loader__planet {
-  will-change: transform;
-}
-
-html:not(.is-site-loading) .site-loader__orbit-tilt {
+html:not(.is-site-loading) .site-loader__ring {
   will-change: auto;
-}
-
-/* Reduce scroll chaining jank on long pages */
-body:not(.orbit-scroll-locked):not(.is-search-open) {
-  overscroll-behavior-y: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
