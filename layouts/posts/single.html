@@ -1,7 +1,7 @@
 {{ define "main" }}
 {{- $defaultCover := site.Params.post.default_cover | default "img/default-post-cover.png" -}}
 {{- $cover := .Params.cover | default .Params.image | default $defaultCover -}}
-{{- $mood := .Params.mood | default "" -}}
+<!-- {{- $mood := .Params.mood | default "" -}} -->
 {{- $weather := .Params.weather | default "" -}}
 {{- $weekdays := slice "日" "一" "二" "三" "四" "五" "六" -}}
 {{- $weekday := printf "星期%s" (index $weekdays (int .Date.Weekday)) -}}
@@ -39,10 +39,10 @@
                 <span class="post-meta__dot" aria-hidden="true">·</span>
                 <span>{{ $weather }}</span>
               {{- end -}}
-              {{- if $mood -}}
+              <!-- {{- if $mood -}}
                 <span class="post-meta__dot post-meta__dot--mood" aria-hidden="true"></span>
                 <span>{{ $mood }}</span>
-              {{- end -}}
+              {{- end -}} -->
             </div>
             {{- with $tags -}}
             <div class="post-meta__tags">
