@@ -5,13 +5,13 @@
 {{- $url := $item.url | default "#" -}}
 {{- $desc := $item.desc | default $item.description | default "" -}}
 {{- $avatar := $item.avatar -}}
-{{- $siteshot := $item.siteshot | default "" -}}
+<!-- {{- $siteshot := $item.siteshot | default "" -}}
 {{- if $siteshot -}}
   {{- if not (or (hasPrefix $siteshot "http://") (hasPrefix $siteshot "https://") (hasPrefix $siteshot "data:")) -}}
     {{- $siteshot = $siteshot | relURL -}}
   {{- end -}}
 {{- end -}}
-{{- $color := $item.color | default "#d4737f" -}}
+{{- $color := $item.color | default "#d4737f" -}} -->
 {{- $letter := $item.letter | default (substr $name 0 1) -}}
 
 <a
