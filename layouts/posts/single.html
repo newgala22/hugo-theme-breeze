@@ -1,6 +1,10 @@
 {{ define "main" }}
 {{- $defaultCover := site.Params.post.default_cover | default "img/default-post-cover.png" -}}
-{{- $cover := .Params.cover | default .Params.image | default $defaultCover -}}
+<!-- {{- $cover := .Params.cover | default .Params.image | default $defaultCover -}} -->
+{{- $cover := .Params.cover | default .Params.image | default "" -}}
+{{- if eq $cover "default" -}}
+  {{- $cover = $defaultCover -}}
+{{- end -}}
 <!-- {{- $mood := .Params.mood | default "" -}} -->
 {{- $weather := .Params.weather | default "" -}}
 {{- $weekdays := slice "日" "一" "二" "三" "四" "五" "六" -}}
@@ -10,8 +14,10 @@
 {{- $license := .Params.license | default "" -}}
 
 <article class="post" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="post-sheet">
+  <!-- <div class="post-sheet"> -->
+  <div class="post-sheet{{ if not $cover }} post-sheet--no-cover{{ end }}">
     <div class="post-frame">
+      {{- if $cover -}}
       <header class="post-cover">
         <div class="post-cover__frame">
           <img
@@ -26,6 +32,7 @@
           <div class="post-cover__fade" aria-hidden="true"></div>
         </div>
       </header>
+      {{- end -}}
 
       <div class="post-column">
         <div class="post-head">

@@ -156,6 +156,11 @@ body.is-post-from-orbit {
   padding-top: 0;
 }
 
+.post-sheet--no-cover .post-head {
+  margin-top: 0;
+  padding-top: 1.5rem;
+}
+
 .post-title {
   font-family: var(--font-serif);
   font-size: clamp(1.85rem, 4.5vw, 2.5rem);
