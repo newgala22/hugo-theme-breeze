@@ -12,84 +12,102 @@
 {{- $tags := .Params.tags | default slice -}}
 {{- $summaryLink := .Params.summary_link | default "" -}}
 {{- $license := .Params.license | default "" -}}
-
-<article class="post" itemscope itemtype="https://schema.org/BlogPosting">
+<!-- <article class="post" itemscope itemtype="https://schema.org/BlogPosting"> -->
   <!-- <div class="post-sheet"> -->
-  <div class="post-sheet{{ if not $cover }} post-sheet--no-cover{{ end }}">
-    <div class="post-frame">
-      {{- if $cover -}}
-      <header class="post-cover">
-        <div class="post-cover__frame">
-          <img
-            class="post-cover__img"
-            src="{{ $cover | relURL }}"
-            alt="{{ .Title }}"
-            width="1200"
-            height="420"
-            loading="eager"
-            decoding="async"
-          >
-          <div class="post-cover__fade" aria-hidden="true"></div>
-        </div>
-      </header>
-      {{- end -}}
+{{- $tocMin := .Params.tocStartLevel | default 3 -}}
+{{- $tocMax := .Params.tocEndLevel | default 4 -}}
+{{- $headings := slice -}}
+{{- range findRESubmatch `<h([2-4]) id="([^"]+)"[^>]*>([\s\S]*?)</h[2-4]>` .Content -}}
+  {{- $level := int (index . 1) -}}
+  {{- if and (ge $level $tocMin) (le $level $tocMax) -}}
+    {{- $headings = $headings | append (dict "Level" $level "ID" (index . 2) "Title" ((index . 3) | plainify | strings.TrimSpace)) -}}
+  {{- end -}}
+{{- end -}}
 
-      <div class="post-column">
-        <div class="post-head">
-          <h1 class="post-title" itemprop="headline">{{ .Title }}</h1>
-          <div class="post-meta">
-            <div class="post-meta__main">
-              <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}" itemprop="datePublished">
-                {{ .Date.Format "2006年1月2日" }}{{ $weekday }}
-              </time>
-              <!-- {{- if $weather -}}
-                <span class="post-meta__dot" aria-hidden="true">·</span>
-                <span>{{ $weather }}</span>
-              {{- end -}} -->
-              <!-- {{- if $mood -}}
-                <span class="post-meta__dot post-meta__dot--mood" aria-hidden="true"></span>
-                <span>{{ $mood }}</span>
-              {{- end -}} -->
+<article class="post{{ if $headings }} post--has-toc{{ end }}" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="post-layout">
+    <div class="post-sheet{{ if not $cover }} post-sheet--no-cover{{ end }}">
+      <div class="post-frame">
+        {{- if $cover -}}
+        <header class="post-cover">
+          <div class="post-cover__frame">
+            <img
+              class="post-cover__img"
+              src="{{ $cover | relURL }}"
+              alt="{{ .Title }}"
+              width="1200"
+              height="420"
+              loading="eager"
+              decoding="async"
+            >
+            <div class="post-cover__fade" aria-hidden="true"></div>
+          </div>
+        </header>
+        {{- end -}}
+
+        <div class="post-column">
+          <div class="post-head">
+            <h1 class="post-title" itemprop="headline">{{ .Title }}</h1>
+            <div class="post-meta">
+              <div class="post-meta__main">
+                <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}" itemprop="datePublished">
+                  {{ .Date.Format "2006年1月2日" }}{{ $weekday }}
+                </time>
+                <!-- {{- if $weather -}}
+                  <span class="post-meta__dot" aria-hidden="true">·</span>
+                  <span>{{ $weather }}</span>
+                {{- end -}} -->
+                <!-- {{- if $mood -}}
+                  <span class="post-meta__dot post-meta__dot--mood" aria-hidden="true"></span>
+                  <span>{{ $mood }}</span>
+                {{- end -}} -->
+              </div>
+              {{- with $tags -}}
+              <div class="post-meta__tags">
+                {{- range . -}}
+                  <a class="post-meta__tag" href="{{ "/tags/" | relLangURL }}{{ . | urlize }}/" rel="tag">{{ . }}</a>
+                {{- end -}}
+              </div>
+              {{- end -}}
             </div>
-            {{- with $tags -}}
-            <div class="post-meta__tags">
-              {{- range . -}}
-                <a class="post-meta__tag" href="{{ "/tags/" | relLangURL }}{{ . | urlize }}/" rel="tag">{{ . }}</a>
+            {{- if or $license .Params.voice_input -}}
+            <div class="post-meta post-meta--sub">
+              {{- if .Params.voice_input -}}
+                <span class="post-meta__voice">语音输入</span>
+              {{- end -}}
+              {{- if $license -}}
+                <a class="post-meta__license" href="{{ $license }}" rel="license noopener" target="_blank" aria-label="许可协议">CC</a>
               {{- end -}}
             </div>
             {{- end -}}
           </div>
-          {{- if or $license .Params.voice_input -}}
-          <div class="post-meta post-meta--sub">
-            {{- if .Params.voice_input -}}
-              <span class="post-meta__voice">语音输入</span>
+
+          {{- with .Description -}}
+          <aside class="post-summary" aria-label="文章概要">
+            <p class="post-summary__label">概要</p>
+            <p class="post-summary__text">{{ . }}</p>
+            {{- with $summaryLink -}}
+              <a class="post-summary__more" href="{{ . | relURL }}">打开余白 ↗</a>
             {{- end -}}
-            {{- if $license -}}
-              <a class="post-meta__license" href="{{ $license }}" rel="license noopener" target="_blank" aria-label="许可协议">CC</a>
-            {{- end -}}
+          </aside>
+          {{- end -}}
+
+          <div class="post-body" itemprop="articleBody">
+            {{ .Content }}
           </div>
-          {{- end -}}
         </div>
 
-        {{- with .Description -}}
-        <aside class="post-summary" aria-label="文章概要">
-          <p class="post-summary__label">概要</p>
-          <p class="post-summary__text">{{ . }}</p>
-          {{- with $summaryLink -}}
-            <a class="post-summary__more" href="{{ . | relURL }}">打开余白 ↗</a>
-          {{- end -}}
-        </aside>
-        {{- end -}}
-
-        <div class="post-body" itemprop="articleBody">
-          {{ .Content }}
+        <div class="post-column post-column--tail">
+          {{ partial "post-twikoo.html" . }}
         </div>
-      </div>
-
-      <div class="post-column post-column--tail">
-        {{ partial "post-twikoo.html" . }}
       </div>
     </div>
+
+    {{- if $headings -}}
+    <aside class="post-toc" aria-label="文章目录">
+      {{ partial "post-toc.html" (dict "Headings" $headings) }}
+    </aside>
+    {{- end -}}
   </div>
 </article>
 {{ end }}

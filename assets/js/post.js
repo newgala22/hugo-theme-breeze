@@ -769,6 +769,78 @@ import { initTwikooReplyCollapse } from "./twikoo-replies.js";
     addItems(candidates);
   }
 
+  function initPostToc() {
+    var aside = document.querySelector(".post-toc");
+    if (!aside || aside.dataset.tocBound === "1") return;
+
+    var inner = aside.querySelector(".post-toc__inner");
+    var marker = aside.querySelector(".post-toc__marker");
+    var links = Array.prototype.slice.call(
+      aside.querySelectorAll('.post-toc__nav a[href^="#"]')
+    );
+    if (!inner || !links.length) return;
+
+    aside.dataset.tocBound = "1";
+
+    var headerHeight = parseFloat(
+      getComputedStyle(document.documentElement).getPropertyValue("--header-height")
+    );
+    var scrollOffset = (isNaN(headerHeight) ? 48 : headerHeight) + 62;
+
+    function getDocTop(el) {
+      return el.getBoundingClientRect().top + window.scrollY;
+    }
+
+    var headings = links
+      .map(function (link) {
+        var id = decodeURIComponent(link.getAttribute("href").slice(1));
+        return document.getElementById(id);
+      })
+      .filter(Boolean);
+
+    function setActive(activeLink) {
+      links.forEach(function (link) {
+        link.classList.toggle("active", link === activeLink);
+      });
+      if (!marker || !activeLink) return;
+      var innerRect = inner.getBoundingClientRect();
+      var linkRect = activeLink.getBoundingClientRect();
+      marker.classList.add("is-visible");
+      marker.style.top = linkRect.top - innerRect.top + "px";
+      marker.style.height = Math.max(linkRect.height, 18) + "px";
+    }
+
+    function onScroll() {
+      var offset = window.scrollY + scrollOffset;
+      var current = links[0];
+      for (var i = 0; i < headings.length; i++) {
+        if (getDocTop(headings[i]) <= offset) current = links[i];
+        else break;
+      }
+      setActive(current);
+    }
+
+    links.forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        event.preventDefault();
+        var id = decodeURIComponent(link.getAttribute("href").slice(1));
+        var target = document.getElementById(id);
+        if (!target) return;
+        window.scrollTo({
+          top: Math.max(0, getDocTop(target) - scrollOffset - 12),
+          behavior: prefersReducedMotion() ? "auto" : "smooth",
+        });
+        if (history.replaceState) {
+          history.replaceState(history.state || {}, "", "#" + id);
+        }
+      });
+    });
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    onScroll();
+  }
+
   function initPostTwikoo() {
     var host = document.querySelector("#post-twikoo-root");
     if (!host) return;
@@ -820,6 +892,7 @@ import { initTwikooReplyCollapse } from "./twikoo-replies.js";
   function init() {
     initEntryAnimation();
     initPostProse(document);
+    initPostToc();
     whenTwikooReady(initPostTwikoo);
   }
 
