@@ -40,26 +40,6 @@ body.is-post #main {
   transform: translateY(0);
 }
 
-.post.post--from-orbit {
-  opacity: 0;
-  transform: scale(0.972);
-  filter: blur(6px);
-  transition:
-    opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.62s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.post.post--from-orbit.is-visible {
-  opacity: 1;
-  transform: scale(1);
-  filter: none;
-}
-
-body.is-post-from-orbit {
-  background: var(--color-bg);
-}
-
 .post-sheet {
   /* --post-gutter: 1rem; */
   /* --post-gutter: clamp(1.25rem, 3.5vw, 2.25rem); */
@@ -1291,9 +1271,7 @@ body.is-lightbox-open {
   }
 
   .post,
-  .post.post--from-orbit,
-  .post.is-visible,
-  .post.post--from-orbit.is-visible {
+  .post.is-visible {
     opacity: 1;
     transform: none;
     filter: none;

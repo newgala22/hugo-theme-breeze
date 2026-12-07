@@ -11,30 +11,16 @@ import { initTwikooReplyCollapse } from "./twikoo-replies.js";
     var post = document.querySelector(".post");
     if (!post) return;
 
-    var fromOrbit = false;
-    try {
-      fromOrbit = sessionStorage.getItem("post-nav-from-orbit") === "1";
-      if (fromOrbit) sessionStorage.removeItem("post-nav-from-orbit");
-    } catch (e) {
-      fromOrbit = false;
-    }
-
-    if (fromOrbit) {
-      post.classList.add("post--from-orbit");
-      document.body.classList.add("is-post-from-orbit");
-    }
-
     if (prefersReducedMotion() || window.matchMedia("(max-width: 767px)").matches) {
       post.classList.add("is-visible");
       return;
     }
 
-    var delay = fromOrbit ? 80 : 0;
     window.setTimeout(function () {
       requestAnimationFrame(function () {
         post.classList.add("is-visible");
       });
-    }, delay);
+    }, 0);
   }
 
   function initLazyImages() {

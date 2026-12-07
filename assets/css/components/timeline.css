@@ -396,10 +396,6 @@
     background: var(--color-bg);
   }
 
-  .orbit-section {
-    display: none !important;
-  }
-
   body.is-home {
     background: var(--color-bg);
   }

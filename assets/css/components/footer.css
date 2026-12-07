@@ -55,10 +55,6 @@ body.is-home .site-footer {
 }
 
 @media (min-width: 768px) {
-  body.is-home.posts-view--orbit .site-footer {
-    display: none;
-  }
-
   body.is-home.posts-view--timeline .site-footer {
     background: transparent;
     padding-top: 4.5rem;

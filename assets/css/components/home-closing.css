@@ -87,10 +87,6 @@ body.is-home .home-closing {
 }
 
 @media (min-width: 768px) {
-  body.is-home.posts-view--orbit .home-closing {
-    display: none;
-  }
-
   body.is-home.posts-view--timeline .home-closing {
     background: transparent;
   }

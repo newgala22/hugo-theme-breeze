@@ -584,7 +584,7 @@
 
   function initMotion() {
     const skipRoot =
-      '.friends-page, .archives-page, .thoughts-page, .post, .orbit-system, .hero-bg, [data-orbit-story]';
+      '.friends-page, .archives-page, .thoughts-page, .post, .hero-bg';
 
     function shouldSkip(el) {
       return Boolean(el.closest(skipRoot));

@@ -1,20 +1,8 @@
-/* ── Desktop posts view (orbit ↔ timeline via site.Params.home.desktop_posts_view) ── */
+/* ── Desktop posts view ── */
 @media (min-width: 768px) {
   .posts-view {
     position: relative;
     z-index: 1;
-  }
-
-  body.posts-view--orbit .orbit-section {
-    display: block;
-  }
-
-  body.posts-view--orbit .posts-view__split {
-    display: none;
-  }
-
-  body.posts-view--timeline .orbit-section {
-    display: none !important;
   }
 
   body.posts-view--timeline .posts-view {
