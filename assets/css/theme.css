@@ -10,6 +10,7 @@ html[data-theme="dark"] {
   --color-text-light: #9a928a;
   --color-accent: #f0a0ae;
   --color-accent-rose: #f09aaa;
+  --color-accent-strong: var(--post-prose-red);
   --color-accent-pink: #e8919a;
   --color-nav-bg: rgba(34, 31, 29, 0.88);
   --color-nav-shadow: rgba(0, 0, 0, 0.35);
@@ -31,6 +32,7 @@ html[data-theme="dark"] {
   --table-border: rgba(255, 255, 255, 0.1);
   --table-head-bg: rgba(255, 255, 255, 0.06);
   --table-stripe-bg: rgba(255, 255, 255, 0.03);
+  --code-inline-bg: rgba(255, 255, 255, 0.1);
   --glow-warm: rgba(80, 50, 40, 0.35);
   --glow-pink: rgba(120, 60, 70, 0.25);
   --glow-amber: rgba(90, 70, 40, 0.25);
@@ -523,8 +525,9 @@ html[data-theme="dark"] .season-archive {
 }
 
 html[data-theme="dark"] body.is-post .post-sheet {
-  --post-prose-accent: #f8bcc8;
+  --post-prose-accent: var(--post-prose-red);
   --post-prose-accent-hover: #ffd4dc;
+  --post-heading-color: #f5f2ee;
   --post-prose-accent-soft: rgba(255, 196, 208, 0.16);
   --post-prose-accent-muted: rgba(255, 196, 208, 0.34);
   --post-prose-surface: var(--content-prose-surface);

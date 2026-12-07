@@ -14,13 +14,16 @@
   --color-text-light: #b8b8b8;
   --color-accent: #e8919a;
   --color-accent-rose: #d4737f;
+  --post-prose-red: #d67174;
+  --color-accent-strong: black;
   --color-accent-pink: #f0a0b0;
   --color-nav-bg: rgba(255, 255, 255, 0.72);
   --color-nav-shadow: rgba(0, 0, 0, 0.04);
   --color-glass-border: rgba(255, 255, 255, 0.6);
-  --font-sans: "LXGW WenKai", "霞鹜文楷", serif;
-  --font-serif: "LXGW WenKai", "霞鹜文楷", serif;
-  --font-display: "LXGW WenKai", "霞鹜文楷", serif;
+  --font-sans: "LXGW WenKai", "霞鹜文楷","LXGW WenKai Screen", "霞鹜文楷 Screen", serif;
+  --font-serif: "LXGW WenKai", "霞鹜文楷","LXGW WenKai Screen", "霞鹜文楷 Screen", serif;
+  --font-display: "LXGW WenKai", "霞鹜文楷","LXGW WenKai Screen", "霞鹜文楷 Screen", serif;
+  --font-heading: "Noto Sans SC", "Source Han Sans SC", "思源黑体", "Microsoft YaHei", sans-serif;
   --font-mono: "SF Mono", "Fira Code", "Cascadia Code", Consolas, monospace;
   --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
   --motion-fast: 0.22s;
@@ -57,6 +60,7 @@
   --table-border: var(--color-border);
   --table-head-bg: var(--color-surface-alt);
   --table-stripe-bg: rgba(0, 0, 0, 0.025);
+  --code-inline-bg: rgba(0, 0, 0, 0.055);
   --glow-warm: rgba(255, 220, 180, 0.35);
   --glow-pink: rgba(255, 190, 200, 0.2);
   --glow-amber: rgba(255, 230, 190, 0.3);

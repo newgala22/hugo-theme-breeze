@@ -25,7 +25,7 @@
   max-width: 100%;
   overflow-x: visible;
   margin-top: 0.85rem;
-  font-family: "LXGW WenKai", "霞鹜文楷", serif;
+  font-family: var(--font-sans);
   color: var(--tk-text);
   letter-spacing: 0.03em;
 }
@@ -63,7 +63,8 @@
   border: 1px solid var(--tk-input-border) !important;
   border-radius: 10px !important;
   box-shadow: none !important;
-  font-family: "LXGW WenKai", "霞鹜文楷", serif !important;
+  /* font-family: "LXGW WenKai", "霞鹜文楷", serif !important; */
+  font-family: var(--font-sans) !important;
   font-size: 0.9375rem !important;
   letter-spacing: 0.03em;
   transition: border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
@@ -96,7 +97,8 @@
   background-color: var(--tk-input-bg) !important;
   border: 1px solid var(--tk-input-border) !important;
   border-right: none !important;
-  font-family: "LXGW WenKai", "霞鹜文楷", serif !important;
+  /* font-family: "LXGW WenKai", "霞鹜文楷", serif !important; */
+  font-family: var(--font-sans) !important;
   font-size: 0.75rem !important;
   letter-spacing: 0.04em;
   padding: 0 0.85rem !important;
@@ -118,7 +120,8 @@
 }
 
 .guestbook-twikoo-host .twikoo .el-button {
-  font-family: "LXGW WenKai", "霞鹜文楷", serif !important;
+  /* font-family: "LXGW WenKai", "霞鹜文楷", serif !important; */
+  font-family: var(--font-sans) !important;
   font-size: 0.8125rem !important;
   font-weight: 400 !important;
   letter-spacing: 0.03em;
@@ -486,7 +489,8 @@
   width: 100%;
   margin-top: 0;
   padding: 0.55em 0.75em;
-  font-family: "LXGW WenKai", "霞鹜文楷", serif;
+  /* font-family: "LXGW WenKai", "霞鹜文楷", serif; */
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   letter-spacing: 0.03em;
   color: var(--tk-text-muted);

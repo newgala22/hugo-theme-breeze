@@ -67,6 +67,11 @@ body.is-post-from-orbit {
   /* --post-column: 60em; */
   --post-prose-accent: var(--color-accent-rose);
   --post-prose-accent-hover: #b85a66;
+  /* 独立控制正文各元素颜色，默认回退到 --post-prose-accent */
+  --post-prose-link:#0686c8;
+  --post-prose-code: var(--post-prose-red);
+  --post-prose-em: var(--post-prose-accent);
+  --post-heading-color: #2d2d2d;
   --post-prose-accent-soft: rgba(212, 115, 127, 0.1);
   --post-prose-accent-muted: rgba(212, 115, 127, 0.28);
   --post-prose-surface: rgba(255, 243, 246, 0.72);
@@ -170,7 +175,8 @@ body.is-post-from-orbit {
 }
 
 .post-title {
-  font-family: var(--font-serif);
+  /* font-family: var(--font-serif); */
+  font-family: var(--font-heading);
   font-size: clamp(1.85rem, 4.5vw, 2.5rem);
   font-weight: 600;
   line-height: 1.32;
@@ -332,7 +338,8 @@ body.is-post-from-orbit {
 .post-body {
   padding: 1.35rem 0 2rem;
   font-family: var(--font-serif);
-  font-size: 1.0625rem;
+  /* font-size: 1.0625rem; */
+  font-size: 1.1rem;
   line-height: 1.78;
   letter-spacing: 0.03em;
   color: var(--color-text);
@@ -358,14 +365,18 @@ body.is-post-from-orbit {
 .post-body h4,
 .post-body h5,
 .post-body h6 {
-  color: var(--post-prose-accent);
+  /* color: var(--post-prose-accent); */
+  /* color: black; */
+  color: var(--post-heading-color);
 }
 
 .post-body h2 {
   margin: 2em 0 0.6em;
-  font-family: var(--font-serif);
+  /* font-family: var(--font-serif); */
+  font-family: var(--font-heading);
   font-size: clamp(1.45rem, 3.8vw, 1.75rem);
-  font-weight: 500;
+  /* font-weight: 500; */
+  font-weight: 700;
   line-height: 1.4;
   letter-spacing: 0.03em;
   border-bottom: 1px solid var(--post-prose-border);
@@ -374,8 +385,10 @@ body.is-post-from-orbit {
 
 .post-body h3 {
   margin: 1.65em 0 0.5em;
-  font-family: var(--font-serif);
+  /* font-family: var(--font-serif); */
+  font-family: var(--font-heading);
   font-size: clamp(1.28rem, 3.2vw, 1.45rem);
+  /* font-weight: 600; */
   font-weight: 600;
   line-height: 1.45;
   letter-spacing: 0.03em;
@@ -383,8 +396,10 @@ body.is-post-from-orbit {
 
 .post-body h4 {
   margin: 1.4em 0 0.45em;
-  font-family: var(--font-serif);
+  /* font-family: var(--font-serif); */
+  font-family: var(--font-heading);
   font-size: clamp(1.12rem, 2.8vw, 1.22rem);
+  /* font-weight: 600; */
   font-weight: 600;
   line-height: 1.5;
   letter-spacing: 0.03em;
@@ -392,8 +407,10 @@ body.is-post-from-orbit {
 
 .post-body h5 {
   margin: 1.2em 0 0.4em;
-  font-family: var(--font-serif);
+  /* font-family: var(--font-serif); */
+  font-family: var(--font-heading);
   font-size: clamp(1rem, 2.4vw, 1.08rem);
+  /* font-weight: 600; */
   font-weight: 600;
   line-height: 1.5;
   letter-spacing: 0.035em;
@@ -401,8 +418,10 @@ body.is-post-from-orbit {
 
 .post-body h6 {
   margin: 1.05em 0 0.35em;
-  font-family: var(--font-sans);
+  /* font-family: var(--font-sans); */
+  font-family: var(--font-heading);
   font-size: clamp(0.8125rem, 2vw, 0.9375rem);
+  /* font-weight: 600; */
   font-weight: 600;
   line-height: 1.5;
   letter-spacing: 0.06em;
@@ -491,25 +510,28 @@ body.is-post-from-orbit {
 }
 
 .post-body a {
-  color: var(--post-prose-accent);
+  /* color: var(--post-prose-accent); */
+  color: var(--post-prose-link);
   text-decoration: underline;
   text-underline-offset: 0.15em;
   transition: color 0.2s var(--ease-smooth);
 }
 
-.post-body a:hover,
+/* .post-body a:hover,
 .post-body a:focus-visible {
   color: var(--post-prose-accent-hover);
-}
+} */
 
 .post-body strong {
-  font-weight: 600;
-  color: var(--post-prose-accent);
+  /* font-weight: 600; */
+  font-weight: 800;
+  color: var(--color-accent-strong);
 }
 
 .post-body em {
   font-style: italic;
-  color: var(--post-prose-accent);
+  /* color: var(--post-prose-accent); */
+  color: var(--post-prose-em);
 }
 
 .post-body strong em,
@@ -1147,13 +1169,19 @@ body.is-lightbox-open {
 }
 
 .post-body :not(pre) > code {
-  padding: 0;
+  /* padding: 0; */
+  padding: 0.15em 0.35em;
   font-family: var(--font-mono);
   font-size: 0.88em;
-  background: none;
+  /* background: none;
   border: none;
-  border-radius: 0;
-  color: var(--post-prose-accent);
+  border-radius: 0; */
+  /* background: rgba(0, 0, 0, 0.055); */
+  background: var(--code-inline-bg);
+  border: none;
+  border-radius: 4px;
+  /* color: var(--post-prose-accent); */
+  color: var(--post-prose-code);
 }
 
 .post-body table strong,
@@ -1339,7 +1367,8 @@ body.is-lightbox-open {
   /* --post-column: clamp(48em, 11vw, 60em); */
   --post-toc-width: clamp(7.5rem, 11vw, 10rem);
   /* --post-toc-gap: clamp(1.5rem, 3vw, 3rem); */
-  --post-toc-gap: 1rem;
+  /* --post-toc-gap: 1rem; */
+  --post-toc-gap: 0.5rem;
   --post-toc-top: calc(var(--header-height, 48px) + 3.5rem);
   /* max-width: calc(780px + var(--post-toc-width) + var(--post-toc-gap)); */
   /* max-width: calc(48em + var(--post-toc-width) + var(--post-toc-gap)); */
@@ -1399,7 +1428,8 @@ body.is-lightbox-open {
 
 .post-toc__title {
   font-size: 0.875rem;
-  font-weight: 700;
+  /* font-weight: 700; */
+  font-weight: 500;
   letter-spacing: 0.04em;
   line-height: 1.75rem;
   color: var(--color-text);
@@ -1449,13 +1479,15 @@ body.is-lightbox-open {
 
 .post-toc__nav a.toc-link--2 {
   font-size: 0.875rem;
-  font-weight: 700;
+  /* font-weight: 700; */
+  font-weight: 600;
   line-height: 1.875rem;
   color: var(--color-text);
 }
 
 .post-toc__nav a.toc-link--3 {
-  font-weight: 600;
+  /* font-weight: 600; */
+  font-weight: 500;
   line-height: 1.75rem;
   color: var(--color-text-muted);
   padding-left: 1rem;
@@ -1471,7 +1503,8 @@ body.is-lightbox-open {
 
 .post-toc__nav a:hover,
 .post-toc__nav a.active {
-  color: var(--color-accent);
+  /* color: var(--color-accent); */
+  color: var(--color-accent-rose);
 }
 
 @media (max-width: 1199px) {

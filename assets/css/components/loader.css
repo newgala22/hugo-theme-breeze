@@ -116,7 +116,7 @@ html[data-theme="dark"] .site-loader {
 }
 
 .site-loader__text {
-  font-family: "LXGW WenKai", "LXGW WenKai Screen", var(--font-sans);
+  font-family: var(--font-sans);
   font-size: 14px;
   letter-spacing: 0.08em;
   color: color-mix(in srgb, var(--color-accent-pink, #d4737f) 88%, #666);
