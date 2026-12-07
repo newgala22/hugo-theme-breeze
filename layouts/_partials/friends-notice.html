@@ -2,16 +2,6 @@
 {{- $notice := $cfg.notice | default dict -}}
 {{- if ($notice.enabled | default true) -}}
 {{- $rules := $notice.rules | default slice -}}
-<!-- {{- if not $rules -}}
-  {{- $rules = slice
-    (dict "icon" "🎉" "text" "本站支持交换友链，在您提出申请之前，请将本站添加到友链")
-    (dict "icon" "☕" "text" "为了保障本站用户，本站仅支持个人网站的友链申请")
-    (dict "icon" "💡" "text" "申请本站友链需要拥有独立域名（非免费域名），建议开启全站 HTTPS")
-    (dict "icon" "⏳" "text" "如果友情链接已经添加，请保持网站的正常访问，会定期清理僵尸网站")
-    (dict "icon" "🐚" "text" "网站有一定的实质性内容和主题，不能是空壳网站和练手网站")
-    (dict "icon" "💕" "text" "欢迎填写下方表单提交友链申请~~~")
-  -}}
-{{- end -}} -->
 {{- $siteInfo := $notice.site | default dict -}}
 {{- $siteName := $siteInfo.name | default site.Params.profile.name | default site.Title -}}
 {{- $siteURL := $siteInfo.url | default site.BaseURL | absURL -}}
@@ -29,21 +19,9 @@
 <aside class="friends-notice" aria-label="友链公告">
   <div class="friends-notice__rail" aria-hidden="true">
     <span class="friends-notice__rail-line"></span>
-    <!-- <span class="friends-notice__rail-btn">+</span> -->
   </div>
 
   <div class="friends-notice__body">
-    <!-- <ul class="friends-notice__rules">
-      {{- range $rules -}}
-        <li>
-          {{- with .icon -}}<span class="friends-notice__icon" aria-hidden="true">{{ . }}</span>{{- end -}}
-          <span class="friends-notice__text">{{ .text }}</span>
-        </li>
-      {{- end -}}
-    </ul> -->
-
-    <!-- <hr class="friends-notice__divider"> -->
-
     <div class="friends-notice__info">
       <p class="friends-notice__info-title">
         <span class="friends-notice__info-pin" aria-hidden="true">📍</span>
