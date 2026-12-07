@@ -23,20 +23,20 @@
     <nav class="header-mobile__drawer" id="header-mobile-drawer" hidden aria-label="站点导航">
       <ul class="header-mobile__list">
         {{- range site.Menus.main }}
-          {{- $active := false }}
+          {{- $navPath := "" }}
           {{- if .PageRef }}
             {{- with site.GetPage .PageRef }}
-              {{- if eq $currentPath (strings.TrimSuffix "/" .RelPermalink) }}
-                {{- $active = true }}
-              {{- end }}
+              {{- $navPath = strings.TrimSuffix "/" .RelPermalink }}
             {{- end }}
-          {{- else if eq $currentPath (strings.TrimSuffix "/" (.URL | relLangURL)) }}
-            {{- $active = true }}
+          {{- else }}
+            {{- $navPath = strings.TrimSuffix "/" (.URL | relLangURL) }}
           {{- end }}
+          {{- $active := eq $currentPath $navPath }}
           <li>
             <a
               href="{{ .URL | relLangURL }}"
               class="header-mobile__link{{ if $active }} is-active{{ end }}"
+              data-nav-path="{{ $navPath }}"
               {{- if $active }} aria-current="page"{{ end }}
             >{{ .Name }}</a>
           </li>
@@ -65,20 +65,20 @@
   <nav class="header-nav" aria-label="Main navigation">
     <ul class="header-nav__list">
       {{- range site.Menus.main }}
-        {{- $active := false }}
+        {{- $navPath := "" }}
         {{- if .PageRef }}
           {{- with site.GetPage .PageRef }}
-            {{- if eq $currentPath (strings.TrimSuffix "/" .RelPermalink) }}
-              {{- $active = true }}
-            {{- end }}
+            {{- $navPath = strings.TrimSuffix "/" .RelPermalink }}
           {{- end }}
-        {{- else if eq $currentPath (strings.TrimSuffix "/" (.URL | relLangURL)) }}
-          {{- $active = true }}
+        {{- else }}
+          {{- $navPath = strings.TrimSuffix "/" (.URL | relLangURL) }}
         {{- end }}
+        {{- $active := eq $currentPath $navPath }}
         <li>
           <a
             href="{{ .URL | relLangURL }}"
             class="header-nav__link{{ if $active }} is-active{{ end }}"
+            data-nav-path="{{ $navPath }}"
             {{- if $active }} aria-current="page"{{ end }}
           >{{ .Name }}</a>
         </li>

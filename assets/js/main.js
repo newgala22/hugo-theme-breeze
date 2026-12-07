@@ -710,11 +710,49 @@
     );
   }
 
+  /* ── Home: sync nav active state with the scrolled article section ── */
+  function initHomeSectionNav() {
+    if (!document.body.classList.contains('is-home')) return;
+
+    const postsSection = document.querySelector('.home-posts');
+    if (!postsSection) return;
+
+    const links = Array.from(
+      document.querySelectorAll(
+        '.header-nav__link[data-nav-path], .header-mobile__link[data-nav-path]'
+      )
+    );
+
+    function setActive(path) {
+      links.forEach((link) => {
+        const active = link.getAttribute('data-nav-path') === path;
+        link.classList.toggle('is-active', active);
+        if (active) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      });
+    }
+
+    function update() {
+      const viewport = window.innerHeight || document.documentElement.clientHeight;
+      const postsTop = postsSection.getBoundingClientRect().top;
+      const maxScroll = document.documentElement.scrollHeight - viewport;
+      const atBottom = maxScroll > 0 && window.scrollY >= maxScroll - 2;
+      const inArticles = postsTop <= viewport * 0.5 || atBottom;
+      document.body.classList.toggle('is-home-articles', inArticles);
+      setActive(inArticles ? '/posts' : '');
+    }
+
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+  }
+
   function boot() {
     initThemeToggle();
     initMobileNav();
     initSiteUptime();
     initHomeScrollPerf();
+    initHomeSectionNav();
 
     whenSiteReady(() => {
       initMotion();

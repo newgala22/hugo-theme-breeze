@@ -160,7 +160,6 @@ body.is-archives #rain-canvas {
     height: 100dvh;
     max-height: 100dvh;
   }
-
   .hero-bg__rain,
   body.is-home #rain-canvas {
     display: none !important;
@@ -183,5 +182,18 @@ body.is-about #rain-canvas,
   .hero-bg__bokeh,
   .hero-bg__ripples {
     display: none;
+  }
+}
+
+/* ── Home article section: hide ambient glows ── */
+
+@media (min-width: 768px) {
+  body.is-home.is-home-articles .hero-bg__glow,
+  body.is-home.is-home-articles .hero-bg__ripples,
+  body.is-home.is-home-articles .hero-bg__bokeh {
+    animation: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s var(--ease-smooth), visibility 0s linear 0.4s;
   }
 }

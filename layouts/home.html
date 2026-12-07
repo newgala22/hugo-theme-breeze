@@ -2,6 +2,12 @@
 <div class="home-page">
   {{ partial "background.html" . }}
   {{ partial "hero.html" . }}
-  <!-- {{ partial "posts-view.html" . }} -->
+  <section class="home-posts posts-list-page" id="posts" data-posts-list aria-label="文章">
+    <div class="posts-list-layout">
+      <div class="posts-list-main">
+        {{ partial "posts-list-content.html" . }}
+      </div>
+    </div>
+  </section>
 </div>
 {{ end }}

@@ -387,3 +387,22 @@ body.is-posts-list .hero-bg__rain {
     flex-direction: column;
   }
 }
+
+/* ── Posts list embedded on home ── */
+
+body.is-home .home-posts {
+  position: relative;
+  z-index: 1;
+  padding-top: 0;
+  padding-bottom: 3.5rem;
+  padding-left: max(var(--page-inset-x), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--page-inset-x), env(safe-area-inset-right, 0px));
+}
+
+@media (max-width: 859px) {
+  body.is-home .home-posts {
+    padding-bottom: 2.5rem;
+    padding-left: max(var(--page-inset-x-mobile), env(safe-area-inset-left, 0px));
+    padding-right: max(var(--page-inset-x-mobile), env(safe-area-inset-right, 0px));
+  }
+}

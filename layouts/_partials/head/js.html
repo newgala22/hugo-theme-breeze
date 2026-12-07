@@ -2,7 +2,7 @@
   {{ partial "head/post-js.html" . }}
 {{- end -}}
 
-{{- if and .IsSection (eq .Section "posts") -}}
+{{- if or .IsHome (and .IsSection (eq .Section "posts")) -}}
   {{ partial "head/posts-list-js.html" . }}
 {{- end -}}
 
