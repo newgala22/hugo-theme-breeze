@@ -33,6 +33,7 @@
   --motion-stagger: 0.05s;
   --header-height: 40px;
   --header-top: 14px;
+  --header-bottom: 10px;
   --home-center-offset: calc(var(--header-top) + var(--header-height) * 0.5);
   --page-inset-x: clamp(0.75rem, 1.5vw, 1rem);
   --page-inset-x-mobile: clamp(1rem, 4vw, 1.25rem);

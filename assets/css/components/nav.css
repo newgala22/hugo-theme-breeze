@@ -1,19 +1,20 @@
 .site-header {
   position: fixed;
-  top: 14px;
+  top: 0;
   left: 0;
   right: 0;
   z-index: 100;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  padding: 0 20px;
+  padding: var(--header-top) 20px var(--header-bottom);
+  background: var(--color-bg);
   pointer-events: none;
   transition: transform 0.4s var(--ease-smooth);
 }
 
-.site-header.is-hidden {
-  transform: translateY(calc(-1 * (var(--header-height, 48px) + 40px)));
+body.is-home .site-header {
+  background: var(--color-bg-warm);
 }
 
 .site-header > * {
@@ -288,8 +289,8 @@
 
   .site-header {
     display: block;
-    padding: 0 clamp(1rem, 4vw, 1.25rem);
-    top: 10px;
+    padding: var(--header-top) clamp(1rem, 4vw, 1.25rem) var(--header-bottom);
+    top: 0;
   }
 
   .header-mobile {
@@ -324,7 +325,7 @@
 
 @media (max-width: 640px) {
   .site-header {
-    padding: 0 14px;
+    padding: var(--header-top) 14px var(--header-bottom);
   }
 
   .header-nav__link {
