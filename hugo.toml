@@ -1,4 +1,4 @@
-# abies theme — site config lives in project root hugo.toml
+# breeze theme — site config lives in project root hugo.toml
 
 [module]
   [module.hugoVersion]
