@@ -2,8 +2,8 @@
   {{- $footer := site.Params.footer | default dict -}}
   {{- $icp := $footer.icp | default "" -}}
   {{- $icpURL := $footer.icp_url | default "https://beian.miit.gov.cn/" -}}
-  <!-- {{- $copyFrom := $footer.copyright_from | default 2024 -}} -->
-  <!-- {{- $copyName := $footer.copyright_name | default site.Title -}} -->
+  {{- $copyFrom := $footer.copyright_from | default 2024 -}}
+  {{- $copyName := $footer.copyright_name | default site.Title -}}
   {{- $birthDate := $footer.birth_date | default $footer.uptime_start | default site.Params.stats.start_date -}}
   {{- $lifeText := $footer.life_text | default "我来到这个世界已经" -}}
 
@@ -13,9 +13,9 @@
   </p>
   {{- end -}}
 
-  <!-- <p class="site-footer__line site-footer__copy">
+  <p class="site-footer__line site-footer__copy">
     Copyright © {{ $copyFrom }} - {{ now.Year }} {{ $copyName }}
-  </p> -->
+  </p>
 
   {{- if $birthDate -}}
   <p
