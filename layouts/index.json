@@ -23,6 +23,7 @@
         "section" .Section
         "date" (.Date.Format "2006-01-02")
         "summary" ($summary | truncate 160)
+        "content" (.Plain | truncate 20000)
         "tags" (.Params.tags | default slice)
       ) -}}
     {{- end -}}

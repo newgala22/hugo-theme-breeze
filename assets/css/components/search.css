@@ -175,6 +175,13 @@ body.is-search-open {
   overflow: hidden;
 }
 
+.site-search__mark {
+  padding: 0 0.1em;
+  border-radius: 3px;
+  background: rgba(232, 145, 154, 0.28);
+  color: inherit;
+}
+
 .site-search__item-meta {
   display: flex;
   align-items: center;
