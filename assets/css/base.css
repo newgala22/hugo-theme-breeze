@@ -21,9 +21,9 @@
   --color-nav-shadow: rgba(0, 0, 0, 0.04);
   --color-glass-border: rgba(255, 255, 255, 0.6);
   --font-sans: "LXGW WenKai", "霞鹜文楷","LXGW WenKai Screen", "霞鹜文楷 Screen", serif;
-  --font-serif: "LXGW WenKai", "霞鹜文楷","LXGW WenKai Screen", "霞鹜文楷 Screen", serif;
+  --font-serif: "Noto Serif SC", "Source Han Serif SC", "思源宋体", serif;
+  --font-heading: "Noto Serif SC", "Source Han Serif SC", "思源宋体", serif;
   --font-display: "LXGW WenKai", "霞鹜文楷","LXGW WenKai Screen", "霞鹜文楷 Screen", serif;
-  --font-heading: "Noto Sans SC", "Source Han Sans SC", "思源黑体", "Microsoft YaHei", sans-serif;
   --font-mono: "SF Mono", "Fira Code", "Cascadia Code", Consolas, monospace;
   --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
   --motion-fast: 0.22s;
