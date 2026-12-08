@@ -329,11 +329,6 @@ body.is-post #main {
 
 .post-body p {
   margin-bottom: 1em;
-  text-indent: 2em;
-}
-
-.post-body blockquote p {
-  text-indent: 0;
 }
 
 .post-body p:last-child {
