@@ -1,0 +1,15 @@
+groups:
+  - name: 示例分组
+    desc: 这里可以写一段分组说明
+    links:
+      - url: https://example.com
+        name: "示例站点"
+        desc: 这是一条示例友链，替换成你自己的数据即可
+
+      - url: https://example.org
+        name: "另一个站点"
+        desc: 没有配置头像时会自动显示名称首字
+
+      - url: https://example.net
+        name: "第三个站点"
+        desc: 支持 name、url、avatar、desc 等字段

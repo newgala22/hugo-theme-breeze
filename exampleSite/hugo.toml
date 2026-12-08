@@ -1,0 +1,186 @@
+# breeze 主题示例站点配置，仅用于主题预览，不参与站点仓库构建
+baseURL = 'https://example.org/'   # 演示地址，部署 demo 时再改
+defaultContentLanguage = 'zh-cn'
+locale = 'zh-cn'
+timeZone = 'Asia/Shanghai'
+title = 'Breeze'
+theme = 'breeze'      # 主题目录名，示例站点需保持为 breeze
+
+[outputs]
+  home = ['HTML', 'RSS', 'JSON']
+
+[params]
+  description = 'xxx的小站'
+
+  [params.profile]
+    avatar = '/img/avatar.png'    # 站点头像，也可以替换为图床
+    greeting = 'Hi, welcome to'
+    name = 'xxx'
+    name_suffix = "'s blog"      # 名字后面接的文字，留空则不显示
+
+  ## params.hero暂不显示，如需显示请取消hero.html的相关注释
+  [params.hero]
+    [params.hero.tagline]
+      before = ''
+      highlight = 'life '           # 高亮部分
+      middle = 'is all about '
+      tag = 'experience'            # 代码框部分
+
+  [params.stats]
+    enabled = true
+    start_date = '2026-07-19'         # 页脚计时起始时间
+
+  [params.footer]
+    copyright_from = 2026
+    copyright_name = 'xxx'
+    life_text = '此站点已运行'
+
+  [params.hitokoto]
+    enabled = true           # 一言部分
+    fallback = '一言加载失败，点击重试'
+    show_from = true
+    interval = 30
+    seen_max = 100
+    # type = 'd'  # 可选：a动画 b漫画 c游戏 d文学 e原创 f网络 g其他 h影视 i诗词 j网易云 k哲学
+
+  [params.loader]
+    text='loading'
+    enabled = true
+    min_duration = 300
+    max_duration = 6000
+
+  [params.twikoo]
+    envId = 'https://your-twikoo-URL'     # twikoo评论模块，改成你自己的地址
+    lang = 'zh-CN'
+    version = '1.7.13'
+
+  [params.post]
+    default_cover = 'img/default-post-cover.png'   # 文章默认图片，也支持图床
+
+  [params.home]
+    # 桌面端时间轴首屏显示篇数（移动端仍为 10 篇 + 显示全部）
+    desktop_timeline_limit = 8
+
+    [params.home.closing]
+      enabled = true
+      welcome = '欢迎来信'
+      subscribe_label = '订阅通信'
+      subscribe_url = '/index.xml'
+
+  [params.friends]
+    label = 'LINKS'
+    title = '朋友们'
+    subtitle = '海内存知己，天涯若比邻。'
+    comments = true
+    comments_title = '友链申请'
+
+    [params.friends.notice]
+      enabled = true                      #友链页公告部分
+      info_title = '本站友链信息如下：'
+      siteshot = ''      # 站点截图
+
+      [params.friends.notice.site]
+        # 留空则自动读取站点 profile / description / baseURL    # 友链页本站信息部分，有问题才设置
+        # name = 'Breeze'
+        # url = 'https://example.org/'
+        # avatar = ''
+        # description = ''
+        # siteshot = ''
+      [[params.friends.notice.rules]]
+        icon = '💕'
+        text = '欢迎请填写下方表单提交友链申请~~~'
+
+  [params.about]
+    label = 'ABOUT'
+    title = '关于'
+    subtitle = '很高兴在这里遇见你。'
+    comments = true
+    comments_title = '留言'
+
+  [params.posts]
+    label = 'BLOG'
+    title = '文章'
+    per_page = 10
+
+  [params.search]
+    enabled = true
+    sections = ['posts']
+    placeholder = '搜索文章…'
+    hint = '输入关键词搜索，按 Ctrl+K 或 Esc 关闭'
+    empty = '没有找到相关内容'
+
+  [params.archives]
+    label = 'ARCHIVES'
+    initial_count = 24
+    load_batch = 12
+
+[[params.social]]
+  name = 'RSS'                # 社交图标部分
+  link = '/index.xml'
+  icon = 'ri:rss-line'
+  color = '#7e7878ff'
+
+[[params.social]]
+  name = 'GitHub'
+  link = 'https://github.com/'
+  icon = 'ri:github-line'
+  color = '#7e7878ff'
+
+[[params.social]]
+  name = 'E-Mail'
+  link = 'mailto:hello@example.com'
+  icon = 'ri:mail-line'
+  color = '#7e7878ff'
+
+[[params.social]]
+  name = 'zhihu'
+  link = 'https://www.zhihu.com/'
+  icon = 'ri:zhihu-line'
+  color = '#7e7878ff'
+
+[[menus.main]]
+name = '首页'
+pageRef = '/'
+weight = 1
+
+[[menus.main]]
+name = '文章'
+pageRef = '/posts'
+weight = 2
+
+[[menus.main]]
+name = '归档'
+url = '/archives'
+weight = 3
+
+[[menus.main]]
+name = '标签'
+url = '/tags'
+weight = 4
+
+[[menus.main]]
+name = '友链'
+url = '/friends'
+weight = 5
+
+[[menus.main]]
+name = '关于'
+url = '/about'
+weight = 6
+
+[pagination]
+  pagerSize = 10
+  path = 'page'
+
+[minify]
+  minifyOutput = true
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+  [markup.highlight]
+    style = 'github'
+    lineNos = false
+    noClasses = false
+    tabWidth = 4
