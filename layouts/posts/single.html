@@ -14,10 +14,10 @@
 {{- $license := .Params.license | default "" -}}
 <!-- <article class="post" itemscope itemtype="https://schema.org/BlogPosting"> -->
   <!-- <div class="post-sheet"> -->
-{{- $tocMin := .Params.tocStartLevel | default 3 -}}
-{{- $tocMax := .Params.tocEndLevel | default 4 -}}
+{{- $tocMin := .Params.tocStartLevel | default 1 -}}
+{{- $tocMax := .Params.tocEndLevel | default 5 -}}
 {{- $headings := slice -}}
-{{- range findRESubmatch `<h([2-4]) id="([^"]+)"[^>]*>([\s\S]*?)</h[2-4]>` .Content -}}
+{{- range findRESubmatch `<h([1-5]) id="([^"]+)"[^>]*>([\s\S]*?)</h[1-5]>` .Content -}}
   {{- $level := int (index . 1) -}}
   {{- if and (ge $level $tocMin) (le $level $tocMax) -}}
     {{- $headings = $headings | append (dict "Level" $level "ID" (index . 2) "Title" ((index . 3) | plainify | strings.TrimSpace)) -}}
