@@ -1,4 +1,4 @@
-{{- $sections := site.Params.search.sections | default (slice "posts" "thoughts") -}}
+{{- $sections := site.Params.search.sections | default (slice "posts") -}}
 {{- $index := slice -}}
 {{- range where site.RegularPages "Section" "in" $sections -}}
   {{- if not .Params.searchExclude -}}
@@ -16,9 +16,6 @@
       {{- end -}}
     {{- end -}}
     {{- $url := .RelPermalink -}}
-    {{- if eq .Section "thoughts" -}}
-      {{- $url = "/thoughts/" | relLangURL -}}
-    {{- end -}}
     {{- if and $url (ne $title "") -}}
       {{- $index = $index | append (dict
         "title" $title

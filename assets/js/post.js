@@ -168,15 +168,9 @@ import { initTwikooReplyCollapse } from "./twikoo-replies.js";
 
   var imageLightbox = null;
 
-  var LIGHTBOX_IMG_SELECTORS =
-    ".post-body .post-figure img, .thought-gallery__item img, .thought-media__cover img";
+  var LIGHTBOX_IMG_SELECTORS = ".post-body .post-figure img";
 
   function getLightboxGroup(img) {
-    var card = img.closest(".thought-card");
-    if (card) {
-      return "thought:" + (card.id || card.getAttribute("data-date") || "card");
-    }
-
     var post = img.closest(".post");
     if (post) {
       return "post:" + (post.id || "article");

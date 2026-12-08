@@ -451,7 +451,7 @@
 
   function initMotion() {
     const skipRoot =
-      '.friends-page, .archives-page, .thoughts-page, .post, .hero-bg';
+      '.friends-page, .archives-page, .post, .hero-bg';
 
     function shouldSkip(el) {
       return Boolean(el.closest(skipRoot));
@@ -487,8 +487,6 @@
     }
 
     const revealSelectors = [
-      '.home-musings',
-      '.home-musings__item',
       '.home-closing',
       '.home-closing__head',
       '.home-closing__panel',

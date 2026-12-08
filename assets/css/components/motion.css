@@ -118,36 +118,6 @@
     transition-delay: 0.18s;
   }
 
-  /* ── Guestbook header / form (messages have their own stagger) ── */
-  .guestbook-page .guestbook-header,
-  .guestbook-page .guestbook-intro,
-  .guestbook-page .guestbook-form,
-  .guestbook-page .guestbook-twikoo-panel {
-    opacity: 0;
-    transform: translateY(10px);
-    transition:
-      opacity var(--motion-normal) var(--motion-ease),
-      transform var(--motion-normal) var(--motion-ease);
-  }
-
-  .guestbook-page.is-visible .guestbook-header {
-    opacity: 1;
-    transform: none;
-  }
-
-  .guestbook-page.is-visible .guestbook-intro {
-    opacity: 1;
-    transform: none;
-    transition-delay: 0.06s;
-  }
-
-  .guestbook-page.is-visible .guestbook-form,
-  .guestbook-page.is-visible .guestbook-twikoo-panel {
-    opacity: 1;
-    transform: none;
-    transition-delay: 0.12s;
-  }
-
   /* ── Search modal ── */
   body.is-search-open .site-search__backdrop {
     animation: motion-fade-in var(--motion-fast) var(--motion-ease) both;

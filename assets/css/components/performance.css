@@ -16,9 +16,7 @@
 .posts-list-item,
 .tag-term-item,
 .archive-item,
-.thought-card,
-.friend-card,
-.guestbook-message {
+.friend-card {
   content-visibility: auto;
   contain-intrinsic-size: auto 5rem;
 }
@@ -48,8 +46,6 @@ body.is-home .site-footer {
 
 html:not(.is-site-ready) body.is-home .posts-timeline__item,
 html:not(.is-site-ready) body.is-home .posts-timeline__year,
-html:not(.is-site-ready) body.is-home .home-musings,
-html:not(.is-site-ready) body.is-home .home-musings__item,
 html:not(.is-site-ready) body.is-home .season-archive__block,
 html:not(.is-site-ready) body.is-home .home-closing,
 html:not(.is-site-ready) body.is-home .site-footer {

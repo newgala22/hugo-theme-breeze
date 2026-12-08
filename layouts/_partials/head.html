@@ -33,6 +33,6 @@
 <link rel="preload" as="image" href="{{ $avatarURL }}">
 {{- end -}}
 {{ partial "head/css.html" . }}
-{{- if or (and .IsPage (eq .Section "posts")) (eq .Section "guestbook") (eq .Section "friends") (eq .Section "about") -}}
+{{- if or (and .IsPage (eq .Section "posts")) (eq .Section "friends") (eq .Section "about") -}}
   {{ partial "head/twikoo-assets.html" . }}
 {{- end -}}

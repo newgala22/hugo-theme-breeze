@@ -183,33 +183,6 @@ html[data-theme="dark"] .post-sheet .post-code {
   --code-panel-bg: var(--code-panel-bg);
 }
 
-/* ── Thoughts ── */
-
-html[data-theme="dark"] .thoughts-header__title,
-html[data-theme="dark"] .thought-media__title {
-  color: var(--color-heading);
-}
-
-html[data-theme="dark"] .thought-card {
-  box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.18),
-    0 6px 28px rgba(0, 0, 0, 0.22);
-}
-
-html[data-theme="dark"] .thought-media__desc {
-  color: var(--color-text);
-}
-
-html[data-theme="dark"] .thought-card__foot,
-html[data-theme="dark"] .thought-card__meta-row {
-  border-color: var(--color-border);
-}
-
-html[data-theme="dark"] .thought-media {
-  background: var(--color-surface-alt);
-  border-color: var(--color-border);
-}
-
 /* ── Posts list ── */
 
 html[data-theme="dark"] .posts-list-header__title {
@@ -324,8 +297,6 @@ html[data-theme="dark"] .friends-notice__divider {
 
 /* ── Guestbook ── */
 
-html[data-theme="dark"] .guestbook-compose,
-html[data-theme="dark"] .guestbook-messages,
 html[data-theme="dark"] .guestbook-twikoo-panel {
   box-shadow:
     0 1px 2px rgba(0, 0, 0, 0.18),
@@ -389,24 +360,6 @@ html[data-theme="dark"] .hero__hitokoto-from {
 
 html[data-theme="dark"] .social-links__item {
   color: var(--social-color, var(--color-text-light));
-}
-
-html[data-theme="dark"] .home-musings__label {
-  color: var(--color-text-light);
-}
-
-html[data-theme="dark"] .home-musings__title,
-html[data-theme="dark"] .home-musings__text {
-  color: var(--color-text);
-}
-
-html[data-theme="dark"] .home-musings__time {
-  color: var(--color-text-muted);
-}
-
-html[data-theme="dark"] .home-musings__item,
-html[data-theme="dark"] .home-musings__empty {
-  border-left-color: var(--color-border);
 }
 
 html[data-theme="dark"] .posts-timeline {
@@ -489,15 +442,6 @@ html[data-theme="dark"] .post-meta__stat {
   color: var(--color-text-muted);
 }
 
-html[data-theme="dark"] .thought-card__author {
-  color: var(--color-text-muted);
-}
-
-html[data-theme="dark"] .thought-media__kind,
-html[data-theme="dark"] .thought-media__meta {
-  color: var(--color-text-muted);
-}
-
 html[data-theme="dark"] .posts-list-item__title,
 html[data-theme="dark"] .posts-list-item__excerpt,
 html[data-theme="dark"] .posts-list-item__meta,
@@ -525,11 +469,6 @@ html[data-theme="dark"] .tag-term-year__num {
 html[data-theme="dark"] .archives-header__sub,
 html[data-theme="dark"] .archives-item__meta,
 html[data-theme="dark"] .archives-year__count {
-  color: var(--color-text-muted);
-}
-
-html[data-theme="dark"] .guestbook-header__sub,
-html[data-theme="dark"] .guestbook-message__time {
   color: var(--color-text-muted);
 }
 

@@ -1,4 +1,4 @@
-{{- if or (and .IsPage (eq .Section "posts")) (eq .Section "thoughts") -}}
+{{- if and .IsPage (eq .Section "posts") -}}
   {{ partial "head/post-js.html" . }}
 {{- end -}}
 
@@ -10,16 +10,8 @@
   {{ partial "head/archives-js.html" . }}
 {{- end -}}
 
-{{- if eq .Section "thoughts" -}}
-  {{ partial "head/thoughts-js.html" . }}
-{{- end -}}
-
 {{- if eq .Section "friends" -}}
   {{ partial "head/friends-js.html" . }}
-{{- end -}}
-
-{{- if eq .Section "guestbook" -}}
-  {{ partial "head/guestbook-js.html" . }}
 {{- end -}}
 
 {{- if eq .Section "about" -}}

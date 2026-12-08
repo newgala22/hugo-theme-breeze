@@ -13,7 +13,7 @@
   try {
     sectionLabels = JSON.parse(root.dataset.sectionLabels || '{}');
   } catch (e) {
-    sectionLabels = { posts: '文章', thoughts: '动态' };
+    sectionLabels = { posts: '文章' };
   }
 
   var pages = [];

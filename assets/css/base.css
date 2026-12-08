@@ -176,9 +176,7 @@ summary:focus:not(:focus-visible),
 body.is-posts-list #main,
 body.is-archives #main,
 body.is-about #main,
-body.is-guestbook #main,
 body.is-friends #main,
-body.is-thoughts #main,
 body.is-tag-term #main,
 body.is-tags-index #main,
 body.is-category-term #main,
@@ -196,9 +194,7 @@ body.is-categories-index #main {
   body.is-posts-list #main,
   body.is-archives #main,
   body.is-about #main,
-  body.is-guestbook #main,
   body.is-friends #main,
-  body.is-thoughts #main,
   body.is-tag-term #main,
   body.is-tags-index #main,
   body.is-category-term #main,
@@ -210,7 +206,6 @@ body.is-categories-index #main {
 }
 
 @media (max-width: 767px) {
-  body.is-guestbook,
   body.is-about,
   body.is-friends {
     --page-content-width: 100%;

@@ -16,8 +16,6 @@
   {{- end -}}
 
   {{- $welcome := $closing.welcome | default "欢迎来信" -}}
-  {{- $markLabel := $closing.mark_label | default "留下印记" -}}
-  {{- $markURL := $closing.mark_url | default "/guestbook" -}}
   {{- $subscribeLabel := $closing.subscribe_label | default "订阅通信" -}}
   {{- $subscribeURL := $closing.subscribe_url | default (partial "social-get.html" (dict "name" "RSS" "default" "/index.xml")) -}}
 
@@ -28,14 +26,6 @@
   </header>
 
   <div class="home-closing__panels">
-    <div class="home-closing__panel">
-      <p class="home-closing__panel-label">
-        <a class="home-closing__panel-link" href="{{ $markURL | relURL }}">{{ $markLabel }}</a>
-      </p>
-    </div>
-
-    <div class="home-closing__divider" aria-hidden="true"></div>
-
     <div class="home-closing__panel">
       <p class="home-closing__panel-label">
         <a class="home-closing__panel-link" href="{{ $subscribeURL | relURL }}">{{ $subscribeLabel }}</a>

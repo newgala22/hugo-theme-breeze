@@ -6,9 +6,9 @@
   data-search
   hidden
   data-index-url="{{ "index.json" | relURL }}"
-  data-placeholder="{{ $cfg.placeholder | default "搜索文章、动态…" }}"
+  data-placeholder="{{ $cfg.placeholder | default "搜索文章…" }}"
   data-empty="{{ $cfg.empty | default "没有找到相关内容" }}"
-  data-section-labels="{{ ($cfg.section_labels | default (dict "posts" "文章" "thoughts" "动态")) | jsonify }}"
+  data-section-labels="{{ ($cfg.section_labels | default (dict "posts" "文章")) | jsonify }}"
 >
   <div class="site-search__backdrop" data-search-close tabindex="-1" aria-hidden="true"></div>
   <div
