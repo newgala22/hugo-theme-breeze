@@ -61,33 +61,6 @@
   50% { opacity: 0.62; transform: translate(-50%, -50%) scale(1.04); }
 }
 
-.hero-bg__rain,
-body.is-home #rain-canvas {
-  position: fixed;
-  inset: 0;
-  z-index: 4;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-body.is-thoughts #rain-canvas,
-body.is-friends #rain-canvas,
-body.is-guestbook #rain-canvas,
-body.is-posts-list #rain-canvas,
-body.is-tag-term #rain-canvas,
-body.is-tags-index #rain-canvas,
-body.is-category-term #rain-canvas,
-body.is-categories-index #rain-canvas,
-body.is-archives #rain-canvas {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
 .hero-bg__ripples {
   position: absolute;
   bottom: 0;
@@ -160,24 +133,6 @@ body.is-archives #rain-canvas {
     height: 100dvh;
     max-height: 100dvh;
   }
-  .hero-bg__rain,
-  body.is-home #rain-canvas {
-    display: none !important;
-  }
-
-  body.is-thoughts #rain-canvas,
-  body.is-friends #rain-canvas,
-body.is-guestbook #rain-canvas,
-body.is-about #rain-canvas,
-  body.is-posts-list #rain-canvas,
-  body.is-tag-term #rain-canvas,
-  body.is-tags-index #rain-canvas,
-  body.is-category-term #rain-canvas,
-  body.is-categories-index #rain-canvas,
-  body.is-archives #rain-canvas {
-    display: none !important;
-  }
-
   .hero-bg__glow,
   .hero-bg__bokeh,
   .hero-bg__ripples {

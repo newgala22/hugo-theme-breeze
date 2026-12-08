@@ -367,12 +367,6 @@ html[data-theme="dark"] .season-card__title {
   color: var(--color-heading);
 }
 
-/* ── Rain (subtle tweak for dark bg) ── */
-
-html[data-theme="dark"] #rain-canvas {
-  opacity: 0.55;
-}
-
 /* ── Global text contrast fixes ── */
 
 html[data-theme="dark"] .page-header__title,
@@ -651,11 +645,6 @@ html[data-theme="dark"] .home-closing {
     width: min(280px, 38vw);
     height: min(280px, 38vw);
     animation: hero-bg-glow-breathe-dark 10s ease-in-out infinite reverse;
-  }
-
-  html[data-theme="dark"] body.is-home #rain-canvas,
-  html[data-theme="dark"] body.is-home .hero-bg__rain {
-    opacity: 0.42;
   }
 }
 

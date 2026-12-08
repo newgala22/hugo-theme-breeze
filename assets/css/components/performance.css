@@ -8,10 +8,6 @@
   contain: layout style paint;
 }
 
-#rain-canvas {
-  contain: strict;
-}
-
 #main {
   contain: layout style;
 }

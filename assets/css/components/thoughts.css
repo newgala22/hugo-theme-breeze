@@ -27,11 +27,6 @@ body.is-thoughts .hero-bg__bokeh {
   display: none;
 }
 
-body.is-thoughts #rain-canvas,
-body.is-thoughts .hero-bg__rain {
-  pointer-events: none;
-}
-
 .thoughts-page {
   position: relative;
   z-index: 1;

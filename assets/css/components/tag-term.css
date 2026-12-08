@@ -48,20 +48,6 @@ body.is-categories-index .hero-bg__bokeh {
   display: none;
 }
 
-body.is-tag-term #rain-canvas,
-body.is-tag-term .hero-bg__rain,
-body.is-tags-index #rain-canvas,
-body.is-tags-index .hero-bg__rain,
-body.is-category-term #rain-canvas,
-body.is-category-term .hero-bg__rain,
-body.is-categories-index #rain-canvas,
-body.is-categories-index .hero-bg__rain {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-}
-
 .tag-term-page,
 .tags-index-page {
   position: relative;

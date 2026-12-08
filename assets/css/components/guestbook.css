@@ -25,14 +25,6 @@ body.is-guestbook .hero-bg__bokeh {
   display: none;
 }
 
-body.is-guestbook #rain-canvas,
-body.is-guestbook .hero-bg__rain {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-}
-
 .guestbook-page {
   position: relative;
   z-index: 1;
