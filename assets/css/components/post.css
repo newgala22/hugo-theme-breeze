@@ -157,7 +157,7 @@ body.is-post #main {
 .post-title {
   /* font-family: var(--font-serif); */
   font-family: var(--font-heading);
-  font-size: clamp(1.85rem, 4.5vw, 2.5rem);
+  font-size: clamp(1.4rem, 2.5vw, 2.5rem);
   font-weight: 600;
   line-height: 1.32;
   letter-spacing: 0.02em;
@@ -1348,10 +1348,9 @@ body.is-lightbox-open {
 .post--has-toc {
   --post-column: clamp(48em, 13vw, 60em);
   /* --post-column: clamp(48em, 11vw, 60em); */
-  --post-toc-width: clamp(7.5rem, 11vw, 10rem);
+  --post-toc-width: clamp(11rem, 18vw, 16rem);
   /* --post-toc-gap: clamp(1.5rem, 3vw, 3rem); */
-  /* --post-toc-gap: 1rem; */
-  --post-toc-gap: 0.5rem;
+  --post-toc-gap: 1rem;
   --post-toc-top: calc(var(--header-height, 48px) + 3.5rem);
   /* max-width: calc(780px + var(--post-toc-width) + var(--post-toc-gap)); */
   /* max-width: calc(48em + var(--post-toc-width) + var(--post-toc-gap)); */
@@ -1451,11 +1450,14 @@ body.is-lightbox-open {
   padding: 0;
 }
 
+.post-toc__nav li + li {
+  margin-top: 0.2rem;
+}
+
 .post-toc__nav a {
   display: block;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  white-space: normal;
+  overflow-wrap: anywhere;
   text-decoration: none;
   transition: color 0.25s ease;
 }
@@ -1463,7 +1465,7 @@ body.is-lightbox-open {
 .post-toc__nav a.toc-link--1 {
   font-size: 0.875rem;
   font-weight: 700;
-  line-height: 1.875rem;
+  line-height: 1.6;
   color: var(--color-text);
 }
 
@@ -1471,7 +1473,7 @@ body.is-lightbox-open {
   font-size: 0.875rem;
   /* font-weight: 700; */
   font-weight: 600;
-  line-height: 1.875rem;
+  line-height: 1.6;
   color: var(--color-text);
   padding-left: 0.9rem;
 }
@@ -1479,7 +1481,7 @@ body.is-lightbox-open {
 .post-toc__nav a.toc-link--3 {
   /* font-weight: 600; */
   font-weight: 500;
-  line-height: 1.75rem;
+  line-height: 1.6;
   color: var(--color-text-muted);
   padding-left: 1.8rem;
 }
@@ -1487,7 +1489,7 @@ body.is-lightbox-open {
 .post-toc__nav a.toc-link--4 {
   font-size: 0.8125rem;
   font-weight: 500;
-  line-height: 1.6875rem;
+  line-height: 1.6;
   color: var(--color-text-light);
   padding-left: 2.7rem;
 }
@@ -1495,7 +1497,7 @@ body.is-lightbox-open {
 .post-toc__nav a.toc-link--5 {
   font-size: 0.8125rem;
   font-weight: 500;
-  line-height: 1.6875rem;
+  line-height: 1.6;
   color: var(--color-text-light);
   padding-left: 3.6rem;
 }

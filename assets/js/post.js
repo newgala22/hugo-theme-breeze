@@ -778,16 +778,46 @@ import { initTwikooReplyCollapse } from "./twikoo-replies.js";
       })
       .filter(Boolean);
 
+    var lastActiveLink = null;
+
+    function scrollTocToLink(link) {
+      if (aside.scrollHeight <= aside.clientHeight + 1) return;
+      var offset = 0;
+      var node = link;
+      while (node && node !== aside) {
+        offset += node.offsetTop;
+        node = node.offsetParent;
+      }
+      if (node !== aside) return;
+      var target =
+        offset - (aside.clientHeight - link.offsetHeight) / 2;
+      target = Math.max(
+        0,
+        Math.min(target, aside.scrollHeight - aside.clientHeight)
+      );
+      if (Math.abs(target - aside.scrollTop) < 1) return;
+      aside.scrollTo({
+        top: target,
+        behavior: prefersReducedMotion() ? "auto" : "smooth",
+      });
+    }
+
     function setActive(activeLink) {
       links.forEach(function (link) {
         link.classList.toggle("active", link === activeLink);
       });
-      if (!marker || !activeLink) return;
-      var innerRect = inner.getBoundingClientRect();
-      var linkRect = activeLink.getBoundingClientRect();
-      marker.classList.add("is-visible");
-      marker.style.top = linkRect.top - innerRect.top + "px";
-      marker.style.height = Math.max(linkRect.height, 18) + "px";
+      if (!activeLink) return;
+      if (marker) {
+        var innerRect = inner.getBoundingClientRect();
+        var linkRect = activeLink.getBoundingClientRect();
+        marker.classList.add("is-visible");
+        marker.style.top = linkRect.top - innerRect.top + "px";
+        marker.style.height = Math.max(linkRect.height, 18) + "px";
+      }
+      if (activeLink !== lastActiveLink) {
+        lastActiveLink = activeLink;
+        scrollTocToLink(activeLink);
+      }
     }
 
     function onScroll() {
