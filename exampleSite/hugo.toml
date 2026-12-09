@@ -177,6 +177,8 @@ weight = 6
 
 [markup]
   [markup.goldmark]
+    [markup.goldmark.extensions.typographer]
+      disable = true
     [markup.goldmark.renderer]
       unsafe = true
   [markup.highlight]
