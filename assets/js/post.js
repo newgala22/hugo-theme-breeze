@@ -40,44 +40,6 @@ import { initTwikooReplyCollapse } from "./twikoo-replies.js";
     });
   }
 
-  function countCodeLines(pre) {
-    var lines = pre.querySelectorAll(".line");
-    if (lines.length) return lines.length;
-
-    var text = pre.innerText || pre.textContent || "";
-    if (!text) return 0;
-    return text.replace(/\n$/, "").split("\n").length;
-  }
-
-  function initCodeCollapse(root) {
-    var threshold = 10;
-    var scope = root || document;
-
-    scope.querySelectorAll(".post-code").forEach(function (block) {
-      if (block.dataset.collapseBound === "1") return;
-
-      var pre = block.querySelector("pre");
-      var toggle = block.querySelector(".post-code__toggle");
-      if (!pre || !toggle) return;
-
-      var lineCount = countCodeLines(pre);
-      if (lineCount <= threshold) return;
-
-      block.dataset.collapseBound = "1";
-      block.classList.add("post-code--collapsible", "post-code--collapsed");
-      toggle.hidden = false;
-      toggle.setAttribute("aria-expanded", "false");
-      toggle.setAttribute("aria-label", "展开代码");
-
-      toggle.addEventListener("click", function () {
-        var collapsed = block.classList.toggle("post-code--collapsed");
-        block.classList.toggle("post-code--expanded", !collapsed);
-        toggle.setAttribute("aria-expanded", collapsed ? "false" : "true");
-        toggle.setAttribute("aria-label", collapsed ? "展开代码" : "收起代码");
-      });
-    });
-  }
-
   function initCodeCopy(root) {
     var scope = root || document;
 
@@ -891,7 +853,6 @@ import { initTwikooReplyCollapse } from "./twikoo-replies.js";
     var opts = options || {};
     initFigureGrids(root);
     initLazyImages(root);
-    initCodeCollapse(root);
     initCodeCopy(root);
 
     if (opts.lightbox !== false) {

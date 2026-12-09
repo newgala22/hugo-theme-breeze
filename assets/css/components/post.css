@@ -1075,49 +1075,6 @@ body.is-lightbox-open {
   overflow: hidden;
 }
 
-.post-code--collapsible.post-code--collapsed .post-code__body {
-  max-height: calc(0.75rem * 1.65 * 10 + 2rem);
-  overflow: hidden;
-}
-
-.post-code--collapsible.post-code--collapsed .post-code__body::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2.75rem;
-  background: linear-gradient(to bottom, transparent, var(--code-panel-bg) 88%);
-  pointer-events: none;
-}
-
-.post-code__toggle {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  margin-top: 0.15rem;
-  padding: 0.2rem 0 0;
-  color: var(--color-text-muted);
-  opacity: 0.55;
-  transition:
-    opacity 0.2s var(--ease-smooth),
-    transform 0.2s var(--ease-smooth);
-}
-
-.post-code__toggle:hover,
-.post-code__toggle:focus-visible {
-  opacity: 0.9;
-}
-
-.post-code__toggle[hidden] {
-  display: none;
-}
-
-.post-code--expanded .post-code__toggle svg {
-  transform: rotate(180deg);
-}
-
 .post-code .highlight {
   margin: 0;
   overflow-x: auto;
