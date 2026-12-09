@@ -1,0 +1,8 @@
+{{- /* Vercel Web Analytics：在站点配置中开启 params.vercelAnalytics.enabled 后注入 */ -}}
+{{- $va := site.Params.vercelAnalytics | default dict -}}
+{{- if $va.enabled }}
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+{{- end }}

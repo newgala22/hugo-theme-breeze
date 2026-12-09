@@ -35,3 +35,4 @@
 {{- if or (and .IsPage (eq .Section "posts")) (eq .Section "friends") (eq .Section "about") -}}
   {{ partial "head/twikoo-assets.html" . }}
 {{- end -}}
+{{ partial "head/analytics.html" . }}
