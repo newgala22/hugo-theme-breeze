@@ -2,16 +2,20 @@
 
 我主要做的是对`asimple`主题进行了进一步的精简，砍掉了很多不必要的功能，以及修复了存在的bug，并对项目结构，文章排版进行了一些优化
 
+示例站：<https://newgala.tech/>
+
+![breeze 主题首页预览](images/demo-homepage.png)
+
 ### 项目结构
 
-本仓库只包含主题本身（`layouts` / `assets` / `static` 等），站点配置与内容在站点仓库中维护，主题通过 Git 子模块引入；`exampleSite` 里另附了一套可直接使用的站点配置与 Vercel 部署模板。
+本仓库只包含主题本身（`layouts` / `assets` / `images` 等），站点配置与内容在站点仓库中维护，主题通过 Git 子模块引入；`exampleSite` 里另附了一套可直接使用的站点配置与 Vercel 部署模板。
 
 ```
 hugo-theme-breeze/
 ├── hugo.toml              # 主题模块声明（要求 Hugo Extended 0.146.0+）
 ├── assets/                # CSS / JS（由 Hugo Pipes 打包）
 ├── layouts/               # 模板与 partials
-├── static/                # 主题静态资源
+├── images/                # README上的首页预览图等，不参与 Hugo 构建
 ├── exampleSite/           # 示例站点，仅用于预览主题
 │   ├── hugo.toml          # 站点配置示例（菜单、Hero、Twikoo、首页、搜索等）
 │   ├── content/           # 示例文章与页面
@@ -70,22 +74,23 @@ git add themes/breeze
 git commit -m "chore: bump breeze theme"
 ```
 
----
+***
 
 #### 主要配置
 
-| 配置项 | 位置 | 说明 |
-|--------|------|------|
-| 站点信息 / 菜单 | `hugo.toml` → `[params]`、`[[menus.main]]` | 标题、头像、导航 |
-| Twikoo 评论 | `[params.twikoo]` | `envId` 为评论服务地址，全站共用 |
-| 友链列表 | `data/friends.yaml` | 分组与链接数据 |
-| 动态分页 | `[params.thoughts]` | `initial_count` / `load_batch` |
-| 加载动画 | `[params.loader]` | `min_duration` / `max_duration` |
-| 站内搜索 | `[params.search]` | 检索 `posts`、`thoughts` 等 section |
-| 一言 | `[params.hitokoto]` | 可配置类型、刷新间隔 |
-| 页脚 | `[params.footer]` | ICP、版权、生命计时 |
+| 配置项       | 位置                                        | 说明                              |
+| --------- | ----------------------------------------- | ------------------------------- |
+| 站点信息 / 菜单 | `hugo.toml` → `[params]`、`[[menus.main]]` | 标题、头像、导航                        |
+| Twikoo 评论 | `[params.twikoo]`                         | `envId` 为评论服务地址，全站共用            |
+| 友链列表      | `data/friends.yaml`                       | 分组与链接数据                         |
+| 动态分页      | `[params.thoughts]`                       | `initial_count` / `load_batch`  |
+| 加载动画      | `[params.loader]`                         | `min_duration` / `max_duration` |
+| 站内搜索      | `[params.search]`                         | 检索 `posts`、`thoughts` 等 section |
+| 一言        | `[params.hitokoto]`                       | 可配置类型、刷新间隔                      |
+| 页脚        | `[params.footer]`                         | ICP、版权、生命计时                     |
 
 部署前请将 `hugo.toml` 顶部的 `baseURL` 改为你的正式域名。
+
 #### 部署
 
 示例站自带一套可直接用的 Vercel 部署模板，上一步会一起复制到站点根目录：
