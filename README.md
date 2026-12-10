@@ -1,6 +1,6 @@
 `breeze`是一个极简的hugo主题，代码修改自[AIOVTUE](https://github.com/AIOVTUE)的[hugo-theme-asimple](https://github.com/AIOVTUE/hugo-theme-asimple)，`asimple`主题又参考了[Innei](https://github.com/Innei)的[Shiro](https://github.com/Innei/Shiro)主题，感谢两位老师的开源
 
-我主要做的是对`asimple`主题进行了进一步的精简，砍掉了很多不必要的功能，以及修复了存在的bug，并对项目结构，文章排版进行了一些优化
+我主要做的是对`asimple`主题进行了进一步的精简，砍掉了一些不必要的功能，以及修复了存在的bug，并对排版，项目结构，视觉效果进行了一些优化
 
 示例站：<https://newgala.tech/>
 
