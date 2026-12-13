@@ -825,6 +825,7 @@ import { initTwikooReplyCollapse } from "./twikoo-replies.js";
       el: "#post-twikoo",
       path: host.getAttribute("data-twikoo-path") || location.pathname,
       lang: host.getAttribute("data-twikoo-lang") || "zh-CN",
+      placeholder: host.getAttribute("data-twikoo-placeholder") || "",
       onCommentLoaded: function () {
         host.classList.add("is-ready");
         initTwikooReplyCollapse(host);

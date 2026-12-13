@@ -53,6 +53,8 @@ theme = 'breeze'      # 主题目录名，示例站点需保持为 breeze
     envId = 'https://your-twikoo-URL'     # twikoo评论模块，改成你自己的地址
     lang = 'zh-CN'
     version = '1.7.13'
+    # 评论正文（Markdown）输入框的占位语；留空则回退到 twikoo 后台的 COMMENT_PLACEHOLDER
+    placeholder = '评论功能暂时还没开通，等站点配置好后再来留言吧～'
 
   [params.post]
     default_cover = 'img/default-post-cover.png'   # 文章默认图片，也支持图床
