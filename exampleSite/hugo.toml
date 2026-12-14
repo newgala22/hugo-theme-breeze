@@ -134,12 +134,6 @@ theme = 'breeze'      # 主题目录名，示例站点需保持为 breeze
   icon = 'ri:mail-line'
   color = '#7e7878ff'
 
-[[params.social]]
-  name = 'zhihu'
-  link = 'https://www.zhihu.com/'
-  icon = 'ri:zhihu-line'
-  color = '#7e7878ff'
-
 [[menus.main]]
 name = '首页'
 pageRef = '/'
